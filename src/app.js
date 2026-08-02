@@ -1,15 +1,28 @@
 const express = require("express");
+const { createDatabase } = require("./db/database");
 
-const app = express();
+function createApp(database = createDatabase()) {
+  const app = express();
 
-// Allow Express to read JSON request bodies
-app.use(express.json());
+  app.use(express.json());
 
-// Test route
-app.get("/", (req, res) => {
-  res.json({
-    message: "Trading Alert API is running",
+  app.locals.database = database;
+
+  app.get("/", (req, res) => {
+    res.status(200).json({
+      message: "Trading Alert API is running",
+    });
   });
-});
 
-module.exports = app;
+  app.get("/health", (req, res) => {
+    res.status(200).json({
+      status: "healthy",
+    });
+  });
+
+  return app;
+}
+
+module.exports = {
+  createApp,
+};
