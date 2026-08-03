@@ -1,5 +1,11 @@
 const express = require("express");
+
 const { createDatabase } = require("./db/database");
+const { createAuthRouter } = require("./routes/auth.routes");
+const {
+  notFoundHandler,
+  errorHandler,
+} = require("./middleware/errorHandler");
 
 function createApp(database = createDatabase()) {
   const app = express();
@@ -19,6 +25,11 @@ function createApp(database = createDatabase()) {
       status: "healthy",
     });
   });
+
+  app.use("/auth", createAuthRouter(database));
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
 
   return app;
 }
