@@ -30,8 +30,8 @@ const createAlertSchema = z.object({
     .min(2, "Symbol must contain at least 2 characters")
     .max(20, "Symbol must contain at most 20 characters")
     .regex(
-      /^[A-Za-z0-9]+$/,
-      "Symbol may contain only letters and numbers",
+      /^[A-Za-z0-9-]+$/,
+      "Symbol may contain only letters, numbers, and hyphens",
     )
     .transform((symbol) => symbol.toUpperCase()),
 
