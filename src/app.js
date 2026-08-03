@@ -2,6 +2,7 @@ const express = require("express");
 
 const { createDatabase } = require("./db/database");
 const { createAuthRouter } = require("./routes/auth.routes");
+const { createAlertRouter } = require("./routes/alert.routes");
 const {
   notFoundHandler,
   errorHandler,
@@ -27,6 +28,7 @@ function createApp(database = createDatabase()) {
   });
 
   app.use("/auth", createAuthRouter(database));
+  app.use("/alerts", createAlertRouter(database));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
